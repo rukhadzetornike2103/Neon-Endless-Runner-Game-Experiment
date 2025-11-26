@@ -1,0 +1,24 @@
+root = true
+
+[*.cs]
+# Turn off the noisy header/docs rules
+dotnet_diagnostic.SA1636.severity = none
+dotnet_diagnostic.SA1633.severity = none
+dotnet_diagnostic.SA1600.severity = none
+
+# Make style stuff suggestions (won't block builds)
+dotnet_diagnostic.SA1202.severity = suggestion   # public before private
+dotnet_diagnostic.SA1204.severity = suggestion   # static before instance
+dotnet_diagnostic.SA1101.severity = suggestion   # this. prefix
+dotnet_diagnostic.SA1503.severity = suggestion   # braces omitted
+dotnet_diagnostic.SA1513.severity = suggestion   # blank line after brace
+dotnet_diagnostic.SA1111.severity = suggestion   # closing paren on same line
+dotnet_diagnostic.SA1009.severity = suggestion   # space before )
+dotnet_diagnostic.SA1122.severity = suggestion   # string.Empty
+
+# Formatting defaults that play nice with Unity + CSharpier
+csharp_new_line_before_open_brace = all
+indent_style = space
+indent_size = 4
+end_of_line = crlf
+insert_final_newline = true

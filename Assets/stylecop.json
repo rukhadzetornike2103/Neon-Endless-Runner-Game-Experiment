@@ -1,0 +1,7 @@
+{
+  "settings": {
+    "documentationRules": { "documentExposedElements": false, "documentInternalElements": false },
+    "orderingRules": { "usingDirectivesPlacement": "outsideNamespace" },
+    "namingRules": { "allowCommonHungarianPrefixes": true }
+  }
+}

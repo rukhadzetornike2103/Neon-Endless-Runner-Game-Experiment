@@ -1,0 +1,254 @@
+# NEON VORTEX SWING - Java Reconstruction Project Plan
+
+## BRANCH 1: Core Swing Foundation & Physics
+
+**Goal:** Establish the fundamental rope physics, anchor system, and basic swing mechanics matching the "Tap & Hold" control scheme from reference.
+
+**Inputs & Dependencies:**
+- None (initial branch)
+- Reference document: "GPT pay attention to this refined model too" (Swing sections)
+
+**Tasks:**
+1. **Project Structure Setup**
+   - Create `SwingGame/` package hierarchy
+   - Set up `SwingController.cs` as main game class
+   - Create `RopePhysics.cs` for swing mechanics
+   - Implement `AnchorPoint.cs` with types (standard, charged, chain, momentum)
+
+2. **Core Physics Implementation**
+   - Build rope dynamics with length control (1-4 units)
+   - Implement swing momentum and gravity (10 m/s² base)
+   - Create collision detection for anchor connections
+   - Add basic camera following system
+
+3. **Tap & Hold Control System**
+   - Implement single-touch input: tap to release, hold to connect
+   - Create smart anchor targeting (prioritizes forward momentum)
+   - Add visual feedback for anchor selection
+   - Build hold duration detection for rope length
+
+4. **Basic Game Loop**
+   - Set up 60Hz update cycle
+   - Implement player death on fall detection
+   - Create basic obstacle avoidance
+   - Add score and progression tracking
+
+**Error Handling:**
+- **Physics Errors:** Velocity clamping, position validation
+- **Input Issues:** Touch state verification, fallback targeting
+- **Collision Detection:** Broad-phase then narrow-phase checking
+- **Performance:** Frame rate monitoring, physics step adjustment
+
+**Outputs:**
+- `SwingController.cs` - Main game controller
+- `RopePhysics.cs` - Swing mechanics and collisions  
+- `AnchorPoint.cs` - Anchor system with types
+- `SwingInputHandler.cs` - Tap & hold control system
+- `CameraFollow.cs` - Dynamic view management
+
+---
+
+## BRANCH 2: Obstacle System & Cycle Foundation
+
+**Goal:** Implement the 8-cycle obstacle progression with Mirror Walls, Time Gates, Echo Players, and basic difficulty scaling.
+
+**Inputs & Dependencies:**
+- First, request files from Branch 1: `SwingController.cs`, `RopePhysics.cs`, `AnchorPoint.cs`
+
+**Tasks:**
+1. **Obstacle Base System**
+   - Create `SwingObstacle.cs` base class
+   - Implement obstacle spawn system with anchor-based positioning
+   - Build obstacle collision detection integrated with rope physics
+   - Add obstacle visual rendering system
+
+2. **Core Obstacle Types (Cycles 1-4)**
+   - `MirrorWalls.cs` - Create mirror player after 2-second delay
+   - `TimeGates.cs` - Open/close on 3-second cycles with visual pulsing
+   - `EchoPlayers.cs` - Record and replay movement with 1.5s delay
+   - `GravityWells.cs` - Localized gravity pulling (3 units/sec²)
+
+3. **Cycle Management Foundation**
+   - Implement `Swing_CycleBootstrap.cs` for cycle initialization
+   - Create cycle progression system (Cycles 1-4)
+   - Add basic parameter scaling (speed, gravity, frequency)
+   - Build cycle transition logic
+
+4. **Cycle 1-4 Implementation**
+   - **Cycle 1:** Mirror Walls (30%) + Basic Gates (70%)
+   - **Cycle 2:** Time Gates (40%) + Echo Players (30%) + Mirror Walls (30%)
+   - **Cycle 3:** Gravity Wells (35%) + Anti-Gravity (25%) + Time Gates (25%) + Echo Players (15%)
+   - **Cycle 4:** Superposition Walls (30%) + Quantum Tunnels (25%) + Gravity Wells (25%) + Anti-Gravity (20%)
+
+**Error Handling:**
+- **Obstacle Spawning:** Position validation, overlap prevention
+- **Cycle Transitions:** State verification, parameter bounds checking
+- **Obstacle Behavior:** Individual error isolation, graceful degradation
+- **Memory Management:** Object pooling for obstacles
+
+**Outputs:**
+- `SwingObstacle.cs` - Base obstacle class
+- Core obstacle classes (4+ files)
+- `Swing_CycleBootstrap.cs` - Cycle initialization system
+- `CycleManager.cs` - Cycle progression controller
+- `ObstacleSpawner.cs` - Dynamic obstacle generation
+
+---
+
+## BRANCH 3: Advanced Obstacles & Cycle Completion
+
+**Goal:** Complete the 8-cycle system with Perspective Shifters, Mind Readers, Emotional Reactors, and Living Obstacles.
+
+**Inputs & Dependencies:**
+- First, request files from Branch 2: `SwingObstacle.cs`, `CycleManager.cs`, all obstacle classes
+
+**Tasks:**
+1. **Advanced Obstacle Types (Cycles 5-8)**
+   - `PerspectiveShifters.cs` - Gravity direction changes (2 anchor duration)
+   - `DimensionFolders.cs` - Bring distant anchors closer
+   - `MindReaders.cs` - Path prediction and blocking (60-85% accuracy)
+   - `EmotionReactors.cs` - Rhythm-based behavior changes
+   - `LivingObstacles.cs` - Coordinated obstacle communication
+
+2. **Intelligence Systems**
+   - Implement prediction algorithms for Mind Readers
+   - Create emotional response system for Emotion Reactors
+   - Build obstacle coordination for Living Obstacles
+   - Add learning systems that adapt to player patterns
+
+3. **Cycles 5-8 Completion**
+   - **Cycle 5:** Perspective Shifters (30%) + Dimension Folders (25%) + Superposition (20%) + Quantum Tunnels (15%) + Gravity Wells (10%)
+   - **Cycle 6:** Mind Readers (35%) + Emotion Reactors (25%) + Perspective Shifters (20%) + Dimension Folders (15%) + Superposition (5%)
+   - **Cycle 7:** Living Obstacles (40%) + Environmental Memory (30%) + Mind Readers (15%) + Emotion Reactors (15%)
+   - **Cycle 8:** All types mixed + Cosmic Events
+
+4. **Parameter Scaling Completion**
+   - Implement full speed progression (2.5 → 4.3 units/sec)
+   - Add gravity scaling (10 → 16 m/s²)
+   - Complete obstacle frequency and complexity scaling
+   - Add intelligence progression systems
+
+**Error Handling:**
+- **AI Systems:** Prediction algorithm validation, fallback behaviors
+- **Coordination:** Deadlock prevention in obstacle communication
+- **Memory Systems:** Data corruption checks, reset mechanisms
+- **Performance:** AI computation budgeting, LOD for complex behaviors
+
+**Outputs:**
+- Advanced obstacle classes (5+ files)
+- `ObstacleAI.cs` - Intelligence and coordination system
+- `PlayerPatternAnalyzer.cs` - Movement prediction
+- `EmotionalResponseSystem.cs` - Rhythm and performance adaptation
+- Complete 8-cycle implementation
+
+---
+
+## BRANCH 4: Infinite Generation System
+
+**Goal:** Implement the "Magic Algorithm" for infinite cycle generation beyond Cycle 8 with intelligent shuffling and progressive difficulty.
+
+**Inputs & Dependencies:**
+- First, request files from Branch 3: `CycleManager.cs`, all obstacle classes, `ObstacleAI.cs`
+
+**Tasks:**
+1. **Infinite Cycle Algorithm**
+   - Implement the core shuffling system with 8 pattern types
+   - Create `InfiniteCycleGenerator.cs` for algorithmic generation
+   - Build obstacle type selection rules (3-4 types per cycle, no similar types together)
+   - Add "new feeling" combination guarantees
+
+2. **Dynamic Parameter Scaling**
+   - Implement speed progression: 4.3 + (cycle-8)*0.1 (max 6.0)
+   - Add density algorithm with 8% increase per cycle (max 2x)
+   - Create intelligence scaling: 15% boost per cycle (uncapped)
+   - Build visual theme rotation system
+
+3. **Progressive Intelligence**
+   - Enhance obstacle coordination beyond Cycle 8
+   - Add cross-obstacle communication systems
+   - Implement chaos elements for high cycles
+   - Create environmental storytelling integration
+
+4. **Example Cycle Generation**
+   - Build specific patterns for Cycles 9-16+
+   - Implement visual progression (color palettes, themes)
+   - Add "boss rhythm" cycles every 5 cycles
+   - Create cosmic event system for special rewards
+
+**Error Handling:**
+- **Generation Validation:** Cycle solvability checking, pattern verification
+- **Parameter Boundaries:** Min/max value enforcement, overflow prevention
+- **Memory Management:** Cycle cache system, garbage collection
+- **Performance:** Precomputation of future cycles, background generation
+
+**Outputs:**
+- `InfiniteCycleGenerator.cs` - Algorithmic cycle creation
+- `DifficultyScaler.cs` - Progressive parameter adjustment
+- `CyclePatterns.cs` - Predefined shuffle patterns
+- `VisualThemeManager.cs` - Dynamic cosmetic system
+- `CosmicEventSystem.cs` - Special reward cycles
+
+---
+
+## BRANCH 5: Polish & Integration
+
+**Goal:** Add visual effects, audio integration, performance optimization, and final game balancing.
+
+**Inputs & Dependencies:**
+- First, request all files from Branches 1-4
+
+**Tasks:**
+1. **Visual Enhancement**
+   - Implement neon styling system (`UA_NeonStyler.cs` equivalent)
+   - Add particle effects for rope, obstacles, transitions
+   - Create starfield background (`UA_StarfieldBackground.cs`)
+   - Build UI grid system (`UI_Grid.cs`)
+
+2. **Audio Integration**
+   - Implement spatial audio for obstacles
+   - Add musical layers that match obstacle patterns
+   - Create sound effects for successes and failures
+   - Build adaptive soundscape that reflects emotional state
+
+3. **Performance Optimization**
+   - Implement object pooling for all game objects
+   - Add dynamic LOD for off-screen obstacles
+   - Create predictive loading of next cycle segments
+   - Build performance profiling and adjustment
+
+4. **Game Balancing**
+   - Tune dopamine schedule (micro-wins, achievements, breakthroughs)
+   - Balance difficulty curves across all cycles
+   - Optimize "Impossible→Triumph" loop timing
+   - Finalize control responsiveness and feel
+
+5. **Integration & Testing**
+   - Integrate with main game rotation system
+   - Add save system for cycle progress
+   - Implement analytics for engagement metrics
+   - Comprehensive playtesting and bug fixing
+
+**Error Handling:**
+- **Rendering Issues:** Fallback shaders, quality scaling
+- **Audio Problems:** Silent fallback, resource reloading
+- **Performance:** Dynamic quality adjustment, frame skipping
+- **Integration:** API validation, error recovery between systems
+
+**Outputs:**
+- `SwingNeonStyler.cs` - Visual effects system
+- `SwingAudioManager.cs` - Audio integration
+- `PerformanceOptimizer.cs` - Optimization systems
+- `GameBalancer.cs` - Difficulty tuning tools
+- Fully polished Swing game implementation
+
+---
+
+## TECHNICAL NOTES:
+
+**File Naming Convention:** Maintaining C# naming from original structure where applicable
+**Performance Targets:** 60fps on target hardware, <16ms frame time
+**Memory Budget:** <100MB RAM usage, efficient object pooling
+**Input Responsiveness:** <50ms touch-to-action latency
+**Cycle Generation:** Precompute 3 cycles ahead during gameplay lulls
+
+Each branch produces runnable, testable artifacts that can be demonstrated independently while building toward the complete cosmic swing experience described in the reference document.

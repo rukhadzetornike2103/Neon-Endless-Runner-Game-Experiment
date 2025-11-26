@@ -1,0 +1,456 @@
+# COMPLETION OF MISSING GUIDELINES
+
+## ASSET CREATION GUIDELINES
+
+### Branch 1: Core Assets Specifications
+
+**Sprite Creation Guidelines:**
+
+**Player Sprite:**
+- **Dimensions:** 128x128 pixels (power of 2 for optimization)
+- **PPU (Pixels Per Unit):** 64 (1 unit = 64 pixels)
+- **Pivot Point:** Center (0.5, 0.5)
+- **Texture Type:** Sprite (2D and UI)
+- **Mesh Type:** Tight (for clean collision)
+- **Compression:** ASTC 6x6 for mobile, BC7 for desktop
+- **Reference Design:** Circular character with glowing core, 4-frame idle animation
+
+**Anchor Sprites:**
+- **Standard Anchor:** 64x64 pixels, PPU 64, bright cyan glow
+- **Charged Anchor:** 64x64 pixels, PPU 64, pulsing orange ring
+- **Chain Anchor:** 64x64 pixels, PPU 64, connected chain links
+- **Momentum Anchor:** 64x64 pixels, PPU 64, speed lines effect
+
+**Rope Texture:**
+- **Dimensions:** 32x256 pixels (for tiling along rope)
+- **PPU:** 64
+- **Design:** Electric blue gradient with emission channel
+- **Wrap Mode:** Repeat
+- **Filter Mode:** Bilinear
+
+### Branch 2: Obstacle Asset Specifications
+
+**MirrorWall Sprite:**
+- **Dimensions:** 256x256 pixels
+- **PPU:** 64
+- **Design:** Semi-transparent reflective surface with distortion pattern
+- **Animation:** 8-frame pulsing sequence
+
+**TimeGate Sprite Sheet:**
+- **Dimensions:** 512x128 pixels (4 frames x 128x128 each)
+- **PPU:** 64 per frame
+- **Frames:** Closed → Opening → Open → Closing
+- **Animation Speed:** 30 FPS
+
+**GravityWell Sprite:**
+- **Dimensions:** 256x256 pixels
+- **PPU:** 64
+- **Design:** Vortex pattern with inward spiraling particles
+- **Animation:** 12-frame rotation sequence
+
+### Branch 3: Advanced Obstacle Assets
+
+**PerspectiveShifter Sprite:**
+- **Dimensions:** 128x128 pixels
+- **PPU:** 64
+- **Design:** Compass rose with animated directional indicators
+- **Animation:** 6-frame directional pulse
+
+**MindReader Sprite Sheet:**
+- **Dimensions:** 384x128 pixels (3 brain states x 128x128)
+- **PPU:** 64
+- **States:** Idle, Calculating, Blocking
+- **Animation:** Neural network pulsing effect
+
+**EmotionReactor Sprite:**
+- **Dimensions:** 128x128 pixels
+- **PPU:** 64
+- **Design:** Color-changing orb with emotional expression variants
+- **Animation:** Smooth color transitions between emotional states
+
+### Branch 4: Theme Asset Specifications
+
+**Background Textures:**
+- **Nebula Textures:** 2048x2048 pixels, HDR colors
+- **Starfield Textures:** 1024x1024 pixels with alpha channel
+- **Elemental World Textures:** 2048x2048 with theme-specific patterns
+- **Compression:** ASTC 4x4 for mobile, BC7 for desktop
+
+**UI Theme Assets:**
+- **Button Sprites:** 256x128 pixels for each theme
+- **Panel Backgrounds:** 512x512 nine-slice sprites
+- **Font Colors:** HDR values for each theme palette
+- **Icon Sets:** 64x64 pixel icons matching each theme
+
+### Branch 5: Polish Asset Specifications
+
+**Particle Textures:**
+- **Success Particles:** 128x128 star burst texture
+- **Failure Particles:** 128x128 explosion texture
+- **Rope Trail:** 64x64 soft circle gradient
+- **Theme Transition:** 256x256 ripple effect texture
+
+**Audio Asset Specifications:**
+- **Sample Rate:** 44.1kHz for music, 22.05kHz for SFX
+- **Bit Depth:** 16-bit for mobile, 24-bit for desktop
+- **Format:** OGG Vorbis for music, WAV for short SFX
+- **Compression:** 128kbps for music, no compression for critical SFX
+
+## VERSION CONTROL HOOKS & BRANCHING STRATEGY
+
+### Branch Naming Convention
+
+**Feature Branch Pattern:**
+```
+feature/branch-{number}-{short-description}
+Examples:
+- feature/branch-1-core-physics
+- feature/branch-2-obstacle-system
+- feature/branch-3-advanced-obstacles
+- feature/branch-4-infinite-generation
+- feature/branch-5-polish-integration
+```
+
+**Release Branch Pattern:**
+```
+release/v{version}-{branch-set}
+Examples:
+- release/v1.0-branches-1-3
+- release/v1.5-branches-1-4
+- release/v2.0-branches-1-5
+```
+
+### Commit Message Standards
+
+**Branch 1 Commit Format:**
+```
+[Branch-1] {type}: {description}
+
+Types:
+- PHYSICS: Rope physics implementation
+- INPUT: Control system features
+- CORE: Foundation systems
+- OPTIMIZATION: Performance improvements
+
+Example:
+[Branch-1] PHYSICS: Implement Verlet integration for rope dynamics
+[Branch-1] INPUT: Add touch hold duration detection
+```
+
+**Branch 2 Commit Format:**
+```
+[Branch-2] {obstacle-type}: {description}
+
+Types:
+- MIRROR: MirrorWall features
+- TIME: TimeGate features
+- ECHO: EchoPlayer features
+- GRAVITY: GravityWell features
+- CYCLE: Cycle management
+
+Example:
+[Branch-2] MIRROR: Implement path recording with 2-second delay
+[Branch-2] CYCLE: Add CycleDefinition ScriptableObjects
+```
+
+**Branch 3 Commit Format:**
+```
+[Branch-3] {advanced-type}: {description}
+
+Types:
+- PERSPECTIVE: PerspectiveShifter
+- DIMENSION: DimensionFolder
+- MIND: MindReader AI
+- EMOTION: EmotionReactor
+- LIVING: LivingObstacle swarm
+
+Example:
+[Branch-3] MIND: Implement 3-tier prediction system
+[Branch-3] EMOTION: Add emotional state detection
+```
+
+**Branch 4 Commit Format:**
+```
+[Branch-4] {system}: {description}
+
+Types:
+- PATTERN: Pattern generation
+- THEME: Visual theme system
+- CHAOS: Chaos elements
+- BOSS: Boss cycle features
+- INFINITE: Infinite generation
+
+Example:
+[Branch-4] PATTERN: Implement 8-pattern archetype system
+[Branch-4] THEME: Add Nebula Series theme rotation
+```
+
+**Branch 5 Commit Format:**
+```
+[Branch-5] {polish-area}: {description}
+
+Types:
+- VISUAL: Visual effects polish
+- AUDIO: Audio integration
+- PERFORMANCE: Optimization
+- BALANCE: Game balancing
+- INTEGRATION: System integration
+
+Example:
+[Branch-5] VISUAL: Implement URP neon shader system
+[Branch-5] PERFORMANCE: Add object pooling for all game objects
+```
+
+### Git Hooks Implementation
+
+**Pre-commit Hook (.git/hooks/pre-commit):**
+```bash
+#!/bin/bash
+# Validate commit message format
+BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null)
+
+if [[ $BRANCH == feature/branch-* ]]; then
+    BRANCH_NUMBER=$(echo $BRANCH | grep -o '[0-9]')
+    COMMIT_MSG_FILE=$1
+    COMMIT_MSG=$(cat $COMMIT_MSG_FILE)
+    
+    if [[ ! $COMMIT_MSG =~ ^\[Branch-$BRANCH_NUMBER\] ]]; then
+        echo "ERROR: Commit message must start with [Branch-$BRANCH_NUMBER]"
+        exit 1
+    fi
+fi
+```
+
+**Pre-push Hook (.git/hooks/pre-push):**
+```bash
+#!/bin/bash
+# Run basic validation before pushing to remote
+echo "Running pre-push validation..."
+
+# Check if all tests pass for current branch
+if ! unity -batchmode -runTests -projectPath . -testResults results.xml; then
+    echo "ERROR: Tests failed. Fix before pushing."
+    exit 1
+fi
+
+# Check for large files
+if git ls-files -o --exclude-standard | grep -E '\.(psd|mb|ma)$'; then
+    echo "ERROR: Large binary files detected. Remove before pushing."
+    exit 1
+fi
+```
+
+## EDGE CASE HANDLING - COMPREHENSIVE COVERAGE
+
+### Branch 1: Physics Edge Cases
+
+**Rope Physics Singularities:**
+- **Infinite Tension:** Cap tension force at 25N with smooth falloff
+- **Zero-length Rope:** Minimum length enforced at 0.1 units
+- **Anchor Overlap:** Automatic detachment when anchors too close
+- **Numerical Instability:** Use fixed timestep with sub-stepping
+
+**Input Edge Cases:**
+- **Simultaneous Touch:** Prioritize first touch, ignore secondary
+- **Rapid Tapping:** Input buffering with 100ms cooldown
+- **Screen Edge Touches:** Clamp input positions to valid game area
+- **Device Rotation:** Pause game during orientation changes
+
+### Branch 2: Obstacle System Edge Cases
+
+**Spawn System Edge Cases:**
+- **No Valid Spawn Positions:** Expand search radius incrementally
+- **Obstacle Overlap:** Reposition or skip spawn with collision check
+- **Memory Pool Exhaustion:** Implement emergency object creation with warning
+- **Performance Spikes:** Limit spawn rate to 1 per frame maximum
+
+**Cycle Transition Edge Cases:**
+- **Mid-cycle Save/Load:** Store exact cycle progress state
+- **Network Interruption:** Local fallback for cloud save failures
+- **Corrupted Cycle Data:** Regenerate from seed with validation
+- **Transition Interruption:** Rollback to previous stable state
+
+### Branch 3: Intelligence System Edge Cases
+
+**AI System Failures:**
+- **Prediction Divergence:** Reset to simple extrapolation when predictions fail
+- **Memory Corruption:** Periodic validation and reset of learning data
+- **Performance Degradation:** Automatic LOD reduction when budget exceeded
+- **Infinite Loops:** Timeout systems for coordination algorithms
+
+**Emotional System Edge Cases:**
+- **Rapid State Oscillation:** Hysteresis with 2-second minimum state duration
+- **Stuck States:** Gradual normalization toward neutral state
+- **Corrupted History:** Reset emotional memory on detection of invalid data
+- **Player Exploitation:** Limit adaptation rate to prevent gaming the system
+
+### Branch 4: Infinite Generation Edge Cases
+
+**Generation Failures:**
+- **Unsolvable Cycles:** Guarantee at least one viable path through validation
+- **Parameter Overflow:** Clamp all parameters to safe ranges
+- **Memory Exhaustion:** Implement LRU cache with hard limits
+- **Infinite Loops:** Generation timeout after 500ms with fallback
+
+**Theme System Edge Cases:**
+- **Missing Assets:** Fallback to default theme with error logging
+- **Performance Impact:** Async loading with loading screen
+- **Transition Conflicts:** Queue theme changes with completion callbacks
+- **Platform Limitations:** Asset quality scaling based on device capabilities
+
+### Branch 5: Polish System Edge Cases
+
+**Performance Degradation:**
+- **Memory Leaks:** Periodic garbage collection during safe periods
+- **Shader Compilation:** Pre-warm shaders during loading screens
+- **Audio Glitches:** Audio buffer size optimization per platform
+- **UI Stuttering:** Canvas batch optimization and static batching
+
+**Integration Edge Cases:**
+- **Save File Corruption:** Multiple backup slots with validation
+- **Network Timeouts:** Offline mode with sync on reconnect
+- **Platform Differences:** Feature flags for platform-specific optimizations
+- **Localization Issues:** Fallback to English with size-safe UI layouts
+
+## CRITICAL PHYSICS SINGULARITY PROTECTION
+
+### Chaos Event Safety Controller
+
+**Real-time Validation System:**
+```csharp
+public class SafetyController : MonoBehaviour {
+    private const float MAX_PHYSICS_STRESS = 0.95f; // 95% of stability limit
+    
+    void FixedUpdate() {
+        ValidatePhysicsStability();
+        ValidateGameState();
+        ApplySafetyMeasures();
+    }
+    
+    void ValidatePhysicsStability() {
+        // Monitor for physics instability
+        float physicsStress = CalculatePhysicsStress();
+        if (physicsStress > MAX_PHYSICS_STRESS) {
+            ReduceChaosIntensity();
+            LogPhysicsEvent("Physics stress exceeded safety limits");
+        }
+    }
+    
+    void ValidateGameState() {
+        // Ensure game remains playable
+        if (!IsGamePlayable()) {
+            ResetToStableState();
+            LogSafetyEvent("Game state became unplayable");
+        }
+    }
+}
+```
+
+**Chaos Combination Limits:**
+- **Maximum Simultaneous Effects:** 3 chaos effects active at once
+- **Effect Amplification:** No multiplicative effect combinations
+- **Player Protection:** Chaos reduced when player success rate < 40%
+- **Emergency Override:** Manual chaos disable if game becomes unstable
+
+**Physics Singularity Prevention:**
+- **Velocity Clamping:** Maximum player speed enforced at all times
+- **Position Validation:** Periodic correction of invalid positions
+- **Collision Recovery:** Automatic unstuck system for trapped player
+- **Time Scale Limits:** Minimum 0.5x, maximum 2.0x time scaling
+
+## COMPREHENSIVE ASSET PIPELINE
+
+### Asset Naming Convention
+
+**Sprite Naming:**
+```
+{type}_{name}_{variant}_{resolution}.png
+Examples:
+- sprite_player_main_hd.png
+- sprite_obstacle_mirrorwall_ld.png
+- sprite_ui_button_play_hd.png
+```
+
+**Material Naming:**
+```
+mat_{type}_{purpose}_{theme}.mat
+Examples:
+- mat_obstacle_emission_nebula.mat
+- mat_ui_glow_crystal.mat
+- mat_rope_trail_default.mat
+```
+
+**ScriptableObject Naming:**
+```
+so_{system}_{identifier}_{version}.asset
+Examples:
+- so_cycle_definition_01.asset
+- so_theme_nebula_purple.asset
+- so_pattern_odd_harmony.asset
+```
+
+### Asset Import Settings
+
+**Texture Import Settings:**
+- **Max Size:** 2048 for backgrounds, 512 for sprites
+- **Compression:** ASTC/ETC2 for mobile, BC7 for desktop
+- **Generate Mip Maps:** Enabled for 3D objects, disabled for UI
+- **sRGB:** Enabled for color textures, disabled for data textures
+
+**Audio Import Settings:**
+- **Load Type:** Compressed In Memory for music, Decompress On Load for SFX
+- **Compression Format:** Vorbis for music, PCM for critical SFX
+- **Sample Rate Setting:** Preserve Sample Rate
+- **Preload Audio Data:** Enabled for SFX, disabled for music
+
+### Asset Organization Structure
+
+**Final Project Structure:**
+```
+Assets/
+├── Art/
+│   ├── Sprites/
+│   │   ├── Player/
+│   │   ├── Obstacles/
+│   │   ├── UI/
+│   │   └── Environment/
+│   ├── Materials/
+│   │   ├── NeonShaders/
+│   │   ├── UIEffects/
+│   │   └── ParticleMaterials/
+│   └── Textures/
+│       ├── Backgrounds/
+│       ├── Particles/
+│       └ UI/
+├── Audio/
+│   ├── Music/
+│   │   ├── Layers/
+│   │   └── Stingers/
+│   └── SFX/
+│       ├── Obstacles/
+│       ├── Player/
+│       └── UI/
+├── Scripts/
+│   ├── Core/
+│   ├── Physics/
+│   ├── Obstacles/
+│   ├── AI/
+│   ├── UI/
+│   └── Managers/
+├── Data/
+│   ├── ScriptableObjects/
+│   │   ├── Cycles/
+│   │   ├── Patterns/
+│   │   ├── Themes/
+│   │   └── Events/
+│   └── Prefabs/
+│       ├── Obstacles/
+│       ├── UI/
+│       └── Systems/
+└── Settings/
+    ├── Input/
+    ├── Physics/
+    ├── Rendering/
+    └── Audio/
+```
+

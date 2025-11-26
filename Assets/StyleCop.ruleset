@@ -1,0 +1,7 @@
+<RuleSet Name="Unity Lean" ToolsVersion="16.0">
+  <Rules AnalyzerId="StyleCop.Analyzers" RuleNamespace="StyleCop.Analyzers">
+    <Rule Id="SA1200" Action="None"/>  <!-- using inside namespace -->
+    <Rule Id="SA1600" Action="None"/>  <!-- XML docs required -->
+    <Rule Id="SA1309" Action="Info"/>  <!-- _privateField naming -->
+  </Rules>
+</RuleSet>

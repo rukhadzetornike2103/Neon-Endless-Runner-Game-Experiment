@@ -1,0 +1,118 @@
+Swing – Obstacle Difficulty Spec (Refined)
+1. Obstacle types
+
+Half Wall Bottom – vertical slab rising from bottom of play area.
+
+Half Wall Top – vertical slab hanging down from top of play area.
+
+Gate Static – top + bottom walls with a fixed opening between them.
+
+Gate Moving – same as Gate Static, but the opening moves slowly up/down.
+
+All obstacles are placed between two anchors; at most one obstacle per gap.
+
+2. Geometry & safety constraints
+
+Half walls have fixed thickness (≈ 30 px / equivalent world units).
+
+For any gap between anchors:
+
+When the player is attached at max rope length (ropeMax), their swing arc must never collide with a half wall.
+
+Practically: half walls must be placed far enough from the swing envelope that a full, max-length swing clears them.
+
+Top & bottom walls:
+
+Never place a top and bottom half wall at the same X such that they form a solid, uncrossable wall.
+
+Overlap:
+
+Never spawn two obstacles that overlap in space.
+
+Never spawn more than one obstacle in a single anchor-to-anchor segment.
+
+(Exact numeric margins can be tuned later in code, via “safety padding” over ropeMax.)
+
+3. Cycle model (spawn chances)
+
+Let:
+
+H0 = base spawn chance for each half-wall type (per segment).
+
+G0 = base spawn chance for static gates (when introduced).
+
+M0 = base spawn chance for moving gates (when introduced).
+
+Cycle 1
+
+Enabled: Bottom Half Wall, Top Half Wall.
+
+Spawn:
+
+Bottom half wall: H0
+
+Top half wall: H0
+
+Static gates: disabled.
+
+Moving gates: disabled.
+
+Frequency: walls appear rarely (choose H0 accordingly, e.g. 5–10%).
+
+Cycle 2
+
+Half walls: H = H0 × 1.15 (15% more often than original).
+
+Static gate:
+
+Enabled with base chance: G = G0.
+
+Moving gate: disabled.
+
+Cycle 3
+
+Half walls: H = H0 × 1.20 (20% more than original).
+
+Static gate: G = G0 × 1.15 (15% more than original).
+
+Moving gate: disabled.
+
+Cycle 4
+
+Half walls: H = H0 × 1.25 (25% more than original).
+
+Static gate: G = G0 × 1.20 (20% more than original).
+
+Moving gate:
+
+Enabled with base chance: M = M0.
+
+Opening moves up/down slowly at base speed S0.
+
+Cycle 5
+
+Half walls: H = H0 × 1.30 (30% more than original).
+
+Static gate: G = G0 × 1.25 (25% more than original).
+
+Moving gate:
+
+Spawn chance: M = M0 × 1.05 (5% more often than original per spec).
+
+Opening speed: S = S0 × 1.10 (10% faster than base).
+
+For cycles >5:
+
+Each additional cycle:
+
+M += +0.05 × M0 (occurrence)
+
+S *= 1.05 (speed up 5% per cycle)
+
+4. Global rules
+
+One obstacle max per anchor segment.
+
+If a spawn roll would place an obstacle where another exists or violates safety (swing envelope), skip or reroll.
+
+Use the same RunMeta cycle logic as UpAndAway ("Swing" key) for cycleIndex.
